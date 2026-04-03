@@ -1,0 +1,344 @@
+/* =============================================
+   SNADA STUDIO — RESPONSIVE CSS
+   ============================================= */
+
+/* =============================================
+   TABLET (max-width: 1024px)
+   ============================================= */
+@media (max-width: 1024px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .hero-content {
+        padding: 60px 24px 72px;
+        padding-left: 24px;
+    }
+
+    .problem-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .portfolio-detail-body {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-sidebar-card {
+        position: static;
+    }
+
+    .article-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .article-sidebar {
+        position: static;
+    }
+}
+
+/* =============================================
+   MOBILE (max-width: 768px)
+   ============================================= */
+@media (max-width: 768px) {
+
+    /* Header */
+    .main-nav-desktop {
+        display: none !important;
+    }
+
+    .header-cta-btn {
+        display: none !important;
+    }
+
+    .hamburger-btn {
+        display: flex !important;
+    }
+
+    .header-inner {
+        height: 60px;
+    }
+
+    /* Hero */
+    .hero-section {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .hero-content {
+        padding: 48px 20px 60px;
+    }
+
+    .hero-title {
+        font-size: clamp(1.8rem, 7vw, 2.4rem);
+    }
+
+    .hero-desc {
+        font-size: 15px;
+    }
+
+    .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-cta-group .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+
+    .hero-stat-number {
+        font-size: 1.5rem;
+    }
+
+    /* Trust strip */
+    .trust-strip-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Sections */
+    .section {
+        padding: 52px 0;
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    /* Grids → single column */
+    .problem-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer */
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-nav {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .footer-bottom .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    /* Page hero */
+    .page-hero {
+        padding: 48px 0 40px;
+    }
+
+    .page-hero-title {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+    }
+
+    .page-hero-sub {
+        font-size: 15px;
+    }
+
+    /* Portfolio detail */
+    .portfolio-detail-body {
+        grid-template-columns: 1fr;
+        padding: 40px 0;
+        gap: 32px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Article */
+    .article-layout {
+        grid-template-columns: 1fr;
+        padding: 40px 0;
+    }
+
+    .article-content h1 {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    /* Admin */
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        position: relative;
+        height: auto;
+        padding: 16px 0;
+    }
+
+    .admin-content {
+        padding: 24px 16px;
+    }
+
+    /* CTA */
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Konsultasi grid */
+    [data-konsultasi-grid] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Containers */
+    .container {
+        padding: 0 16px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+        font-size: 12px;
+    }
+}
+
+/* =============================================
+   SMALL MOBILE (max-width: 480px)
+   ============================================= */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-stats {
+        gap: 16px;
+    }
+
+    .footer-nav {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .filter-bar {
+        gap: 6px;
+    }
+
+    .filter-btn {
+        padding: 7px 14px;
+        font-size: 12px;
+    }
+
+    .btn-lg {
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .breadcrumb {
+        display: none;
+    }
+
+    .pagination {
+        gap: 6px;
+    }
+
+    .page-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .admin-table {
+        font-size: 12px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 10px 12px;
+    }
+}
+
+/* =============================================
+   LANDSCAPE PHONES
+   ============================================= */
+@media (max-height: 480px) and (orientation: landscape) {
+    .hero-section {
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding: 40px 20px;
+    }
+
+    .mobile-nav {
+        padding-bottom: 40px;
+    }
+}
+
+/* =============================================
+   HOVER FIX (touch devices)
+   ============================================= */
+@media (hover: none) {
+    .portfolio-card:hover,
+    .service-card:hover,
+    .blog-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}

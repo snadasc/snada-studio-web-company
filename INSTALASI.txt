@@ -1,0 +1,152 @@
+=============================================
+PANDUAN INSTALASI SNADA STUDIO WEBSITE
+di cPanel / Shared Hosting
+=============================================
+
+LANGKAH 1: SETUP DATABASE
+--------------------------
+1. Login ke cPanel > MySQL Databases
+2. Buat database baru (contoh: snadastudio_db)
+3. Buat user MySQL baru (contoh: snadastudio_user)
+4. Tambahkan user ke database dengan privilege "ALL PRIVILEGES"
+5. Buka phpMyAdmin > pilih database yang baru dibuat
+6. Import file "database.sql" (Tab: Import > pilih file > GO)
+
+LANGKAH 2: KONFIGURASI
+-----------------------
+1. Buka file includes/config.php
+2. Ubah nilai berikut sesuai setting database Anda:
+   - DB_HOST    => biasanya 'localhost'
+   - DB_NAME    => nama database (contoh: snadastudio_db)
+   - DB_USER    => nama user MySQL
+   - DB_PASS    => password MySQL
+   - SITE_URL   => URL website Anda (contoh: https://yourdomain.com)
+   - WA_NUMBER  => nomor WhatsApp tanpa tanda + (contoh: 6281234567890)
+3. Simpan file
+
+LANGKAH 3: UPLOAD FILE
+-----------------------
+1. Di cPanel > File Manager, buka folder public_html
+2. Upload seluruh isi folder ini (BUKAN folder snada-studio-nya, tapi isinya)
+   - .htaccess
+   - index.php
+   - konsultasi.php
+   - portofolio.php
+   - blog.php
+   - layanan.php
+   - tentang.php
+   - favicon.svg
+   - folder: css/, js/, includes/, admin/, portofolio/, blog/
+3. Atau upload via FTP (FileZilla) ke direktori public_html
+
+LANGKAH 4: CEK AKSES
+---------------------
+- Buka website Anda di browser
+- Coba akses halaman: /admin/login.php
+- Login dengan:
+  Username: admin
+  Password: snada2024!
+- SEGERA GANTI PASSWORD setelah login pertama!
+
+LANGKAH 5: GANTI PASSWORD ADMIN
+---------------------------------
+Di phpMyAdmin, jalankan query:
+UPDATE admin_users SET password = '$2y$10$XXXX' WHERE username = 'admin';
+
+Untuk generate password hash baru, buat file temp.php:
+<?php echo password_hash('password_baru_anda', PASSWORD_DEFAULT); ?>
+Akses file itu, copy hash-nya, lalu update di database.
+Hapus file temp.php setelah selesai.
+
+STRUKTUR FILE
+-------------
+public_html/
+├── .htaccess               (konfigurasi Apache)
+├── index.php               (halaman beranda)
+├── layanan.php             (halaman layanan)
+├── portofolio.php          (halaman daftar portofolio)
+├── blog.php                (halaman daftar blog)
+├── tentang.php             (halaman tentang kami)
+├── konsultasi.php          (halaman formulir konsultasi)
+├── favicon.svg             (ikon website)
+├── database.sql            (schema & seed database - hapus setelah import)
+├── css/
+│   ├── main.css            (style utama)
+│   └── responsive.css      (style responsive mobile)
+├── js/
+│   └── main.js             (JavaScript interaksi)
+├── includes/
+│   ├── config.php          (konfigurasi database & konstanta)
+│   ├── header.php          (header & navigasi)
+│   └── footer.php          (footer)
+├── portofolio/
+│   ├── jurnal-ilmu-komunikasi-unhas.php
+│   ├── jurnal-agrikultura-ipb.php
+│   └── jurnal-hukum-ui.php
+├── blog/
+│   ├── panduan-instalasi-ojs-3-cpanel.php
+│   ├── alasan-jurnal-ditolak-doaj.php
+│   └── migrasi-ojs2-ke-ojs3.php
+└── admin/
+    ├── login.php           (halaman login admin)
+    ├── index.php           (dashboard)
+    ├── portfolio.php       (kelola portofolio)
+    ├── portfolio_add.php   (tambah portofolio)
+    ├── blog.php            (kelola blog)
+    ├── blog_add.php        (tambah blog post)
+    ├── konsultasi.php      (lihat permintaan konsultasi)
+    ├── logout.php          (keluar admin)
+    └── includes/
+        ├── admin_header.php
+        └── admin_footer.php
+
+MENAMBAH HALAMAN PORTOFOLIO BARU
+----------------------------------
+Cara 1 (via Admin Panel):
+- Login admin > Portofolio > + Tambah Baru
+- Isi form dan simpan
+- File halaman detail: duplikat file portofolio/jurnal-ilmu-komunikasi-unhas.php
+  dan sesuaikan data $portfolio di dalamnya
+
+Cara 2 (manual):
+- Buat file baru di folder portofolio/ (contoh: jurnal-baru.php)
+- Copy isi file portofolio yang sudah ada
+- Ubah variabel $portfolio sesuai data baru
+
+MENAMBAH ARTIKEL BLOG BARU
+---------------------------
+Cara 1 (via Admin Panel):
+- Login admin > Blog > + Tambah Post
+
+Cara 2 (manual):
+- Buat file baru di folder blog/ (contoh: artikel-baru.php)
+- Copy isi file blog yang sudah ada, sesuaikan konten
+
+KEAMANAN
+--------
+- Hapus file database.sql setelah berhasil diimport
+- Ganti password admin default segera
+- Aktifkan HTTPS/SSL di cPanel (Let's Encrypt gratis)
+- Uncomment baris HTTPS redirect di .htaccess setelah SSL aktif
+
+TROUBLESHOOTING
+---------------
+Q: Website error 500?
+A: Cek file error_log di public_html atau Error Logs di cPanel.
+   Pastikan PHP 7.4+ sudah aktif.
+
+Q: Database connection failed?
+A: Cek kembali kredensial di includes/config.php
+
+Q: Halaman admin tidak bisa diakses?
+A: Pastikan session_start() berjalan. Cek php.ini untuk session config.
+
+Q: Gambar tidak muncul?
+A: Website menggunakan emoji sebagai placeholder. Upload gambar nyata
+   dan ubah tag img di setiap halaman portofolio.
+
+DUKUNGAN
+--------
+Website: https://snadastudio.com
+WhatsApp: +62 812-3456-7890
+=============================================
